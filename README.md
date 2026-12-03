@@ -13,9 +13,9 @@
 [![Compliance](https://img.shields.io/badge/Compliance-GDPR%20%7C%20CCPA-purple.svg?style=for-the-badge)](https://gdpr-info.eu/)
 [![Security Audit](https://img.shields.io/badge/Security-Hardened-red.svg?style=for-the-badge)](https://owasp.org/)
 
-AegisTrack MTS (Mobile Tracking System) is a robust administration console and location simulation engine designed for mobile asset tracking, telemetry analysis, and security incident response. Leveraging a lightweight, event-driven architecture, AegisTrack provides operations teams, security desks, and logistics managers with real-time tracking visualization, recovery logs, and automated incident registry management.
+Mobitraxv MTS (Mobile Tracking System) is a robust administration console and location simulation engine designed for mobile asset tracking, telemetry analysis, and security incident response. Leveraging a lightweight, event-driven architecture, Mobitraxv provides operations teams, security desks, and logistics managers with real-time tracking visualization, recovery logs, and automated incident registry management.
 
-Designed to operate seamlessly on local administrative workstations, AegisTrack MTS integrates a reliable Abstract Window Toolkit (AWT) graphical engine with a high-throughput simulation daemon, allowing operators to track mobile devices, handle lost reports, and access stored location logs safely within an authenticated environment.
+Designed to operate seamlessly on local administrative workstations, Mobitraxv MTS integrates a reliable Abstract Window Toolkit (AWT) graphical engine with a high-throughput simulation daemon, allowing operators to track mobile devices, handle lost reports, and access stored location logs safely within an authenticated environment.
 
 ---
 
@@ -67,7 +67,7 @@ Designed to operate seamlessly on local administrative workstations, AegisTrack 
 
 In modern fleet and mobile tracking environments, maintaining the operational integrity and physical tracking of fleet mobiles, field devices, and logistics hardware is paramount. Organizations face significant overheads when managing lost assets, conducting routine telemetry checks, and validating communication paths. 
 
-AegisTrack MTS bridges the gap between field hardware and control station operators by providing a centralized command-line and desktop interface for telemetry simulation and reporting. The primary objectives of the application are:
+Mobitraxv MTS bridges the gap between field hardware and control station operators by providing a centralized command-line and desktop interface for telemetry simulation and reporting. The primary objectives of the application are:
 * **Securing Device Telemetry:** Providing authenticated operations portals to prevent unauthorized access to device tracking data.
 * **Incident Lifecycle Mitigation:** Standardizing the registration of compromised or lost devices to prevent sensitive data leakage.
 * **High-Fidelity Telemetry Simulation:** Facilitating testing of logistics dashboards without requiring physical field movement, saving operational hours.
@@ -77,7 +77,7 @@ AegisTrack MTS bridges the gap between field hardware and control station operat
 
 ## 2. Key Capabilities & Features
 
-AegisTrack MTS offers a robust set of operational features, optimized for security desk workflows:
+Mobitraxv MTS offers a robust set of operational features, optimized for security desk workflows:
 
 | Feature Area | Description | Operational Impact |
 | :--- | :--- | :--- |
@@ -96,13 +96,13 @@ The system operates on an adapted **Model-View-Controller (MVC)** framework comb
 
 ### High-Level Component Architecture
 
-The diagram below illustrates how data and control flows navigate through the AegisTrack desktop workspace:
+The diagram below illustrates how data and control flows navigate through the Mobitraxv desktop workspace:
 
 ```mermaid
 graph TD
     User([System Operator]) -->|Fires Action Event| UI[AWT Console Interface: Godfrey]
     
-    subgraph AegisTrack Desktop Environment
+    subgraph Mobitraxv Desktop Environment
         UI -->|Event Dispatch Thread| ActListener[Event Controller: ActionListener]
         ActListener -->|Verifies Token| AuthMgr[Auth Manager: validateApiKey]
         ActListener -->|Scrubs Number| InputVal[Validator: isValidMobileNumber]
@@ -207,10 +207,10 @@ sequenceDiagram
 
 ## 4. File Directory Structure
 
-AegisTrack Mobile maintains a clean, structured repository layout optimized for Java compilation and project management:
+Mobitraxv Mobile maintains a clean, structured repository layout optimized for Java compilation and project management:
 
 ```text
-AegisTrack-Mobile/
+Mobitraxv/
 ├── .git/                               # Version control registry database
 ├── .gitignore                          # Exclusions for production, cache, & backend configs
 ├── 2303811710421047.ppt                # Legacy architecture slides & specification decks
@@ -221,8 +221,8 @@ AegisTrack-Mobile/
 
 ### Key Workspace Artifacts
 
-* **[Godfrey.java](file:///e:/GitHub-Repos/AegisTrack-Mobile/Godfrey.java):** Houses the main execution entry point (`main`), UI layout configurations, event handlers, and data structures. Keeping the code in a single file reduces installation friction for administrators.
-* **[.gitignore](file:///e:/GitHub-Repos/AegisTrack-Mobile/.gitignore):** Configuration map excluding development caching directories (Node modules, virtual environments, target builds) to keep codebase checkouts clean.
+* **[Godfrey.java](file:///e:/GitHub-Repos/Mobitraxv/Godfrey.java):** Houses the main execution entry point (`main`), UI layout configurations, event handlers, and data structures. Keeping the code in a single file reduces installation friction for administrators.
+* **[.gitignore](file:///e:/GitHub-Repos/Mobitraxv/.gitignore):** Configuration map excluding development caching directories (Node modules, virtual environments, target builds) to keep codebase checkouts clean.
 
 ---
 
@@ -242,10 +242,10 @@ The application stack is chosen for cross-platform portability, high runtime eff
 
 ## 6. API & Telemetry Interface Specification
 
-Although AegisTrack MTS operates as a local administration GUI, it contains interface definitions designed to bind directly with backend web servers. This section outlines the mock API interfaces utilized for remote device queries.
+Although Mobitraxv MTS operates as a local administration GUI, it contains interface definitions designed to bind directly with backend web servers. This section outlines the mock API interfaces utilized for remote device queries.
 
 ```
-Base URL: https://api.aegistrack.internal/v1
+Base URL: https://api.mobitraxv.internal/v1
 ```
 
 ### Authentication Header
@@ -375,7 +375,7 @@ Retrieves all recorded tracking operations and active lost logs from the console
 
 ## 7. Environment & Configuration Management
 
-AegisTrack MTS keeps parameters stored in configuration profiles or systems files. Development and production environments configure core details using a `.env` file located in the project root folder (as blocked inside [gitignore](file:///e:/GitHub-Repos/AegisTrack-Mobile/.gitignore)).
+Mobitraxv MTS keeps parameters stored in configuration profiles or systems files. Development and production environments configure core details using a `.env` file located in the project root folder (as blocked inside [gitignore](file:///e:/GitHub-Repos/Mobitraxv/.gitignore)).
 
 Create a local configuration file named `.env` in the workspace root directory:
 
@@ -411,7 +411,7 @@ To bind these configuration parameters securely at runtime:
 
 ## 8. Installation & Build Operations
 
-Follow these workflows to set up and run AegisTrack MTS on your administrative machine.
+Follow these workflows to set up and run Mobitraxv MTS on your administrative machine.
 
 ### Prerequisites
 
@@ -456,8 +456,8 @@ If you are wrapping this simulation script into a broader pipeline, you can use 
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.aegistrack.mts</groupId>
-    <artifactId>aegistrack-mobile</artifactId>
+    <groupId>com.mobitraxv.mts</groupId>
+    <artifactId>Mobitraxv</artifactId>
     <version>1.0.0</version>
 
     <properties>
@@ -496,7 +496,7 @@ mvn clean package
 
 ### Running the Application
 
-To start the AegisTrack operational window:
+To start the Mobitraxv operational window:
 
 #### Run raw bytecode:
 ```bash
@@ -505,14 +505,14 @@ java Godfrey
 
 #### Run package JAR (via Maven):
 ```bash
-java -jar target/aegistrack-mobile-1.0.0.jar
+java -jar target/Mobitraxv-1.0.0.jar
 ```
 
 ---
 
 ## 9. Operational User Guide
 
-AegisTrack MTS features a user-friendly layout. Below is a map of the interface layout:
+Mobitraxv MTS features a user-friendly layout. Below is a map of the interface layout:
 
 ```
 +--------------------------------------------------------------+
@@ -596,7 +596,7 @@ Lost Mobile Reports
 
 ## 10. Security & Regulatory Compliance
 
-AegisTrack MTS implements strict controls to protect critical system assets and location telemetry details.
+Mobitraxv MTS implements strict controls to protect critical system assets and location telemetry details.
 
 ### Sensitive Data Sanitization
 
@@ -614,7 +614,7 @@ Any input containing alphabetic characters, symbols, script blocks, or invalid l
 
 ### Regulatory Compliance (GDPR/CCPA)
 
-Location telemetry data is highly sensitive and protected by international regulations (GDPR Article 6, CCPA/CPRA). AegisTrack MTS secures tracking records by:
+Location telemetry data is highly sensitive and protected by international regulations (GDPR Article 6, CCPA/CPRA). Mobitraxv MTS secures tracking records by:
 * **Zero Persistence Tracking:** Logs are maintained in volatile RAM buffers rather than written to persistent files, reducing data leak vulnerability surfaces.
 * **Consent-Based Simulation:** Simulating telemetry points avoids capturing real-world location metrics without user consent.
 * **Encrypted Backend Pipelines:** In production builds, raw coordinates are tokenized and encrypted before transport.
@@ -630,7 +630,7 @@ Location telemetry data is highly sensitive and protected by international regul
 
 ## 11. Scalability & Production Roadmap
 
-For large-scale architectures with thousands of concurrent tracking events, AegisTrack should transition from local, in-memory buffers to a distributed backend structure.
+For large-scale architectures with thousands of concurrent tracking events, Mobitraxv should transition from local, in-memory buffers to a distributed backend structure.
 
 ```
                   +--------------------------------+
@@ -665,10 +665,10 @@ To deploy a persistent data store, execute the following relational database sch
 
 ```sql
 -- Create schema for mobile tracking telemetry
-CREATE SCHEMA IF NOT EXISTS aegistrack_telemetry;
+CREATE SCHEMA IF NOT EXISTS mobitraxv_telemetry;
 
 -- Device Inventory table
-CREATE TABLE aegistrack_telemetry.devices (
+CREATE TABLE mobitraxv_telemetry.devices (
     device_id BIGSERIAL PRIMARY KEY,
     mobile_number VARCHAR(15) UNIQUE NOT NULL,
     registered_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
@@ -677,24 +677,24 @@ CREATE TABLE aegistrack_telemetry.devices (
 );
 
 -- Real-time location logs table
-CREATE TABLE aegistrack_telemetry.location_logs (
+CREATE TABLE mobitraxv_telemetry.location_logs (
     log_id BIGSERIAL PRIMARY KEY,
-    device_id INT REFERENCES aegistrack_telemetry.devices(device_id) ON DELETE CASCADE,
+    device_id INT REFERENCES mobitraxv_telemetry.devices(device_id) ON DELETE CASCADE,
     latitude NUMERIC(9, 6) NOT NULL,
     longitude NUMERIC(9, 6) NOT NULL,
     tracked_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Security Incident reports
-CREATE TABLE aegistrack_telemetry.lost_reports (
+CREATE TABLE mobitraxv_telemetry.lost_reports (
     report_id BIGSERIAL PRIMARY KEY,
-    device_id INT REFERENCES aegistrack_telemetry.devices(device_id) ON DELETE CASCADE,
+    device_id INT REFERENCES mobitraxv_telemetry.devices(device_id) ON DELETE CASCADE,
     incident_date TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     resolution_status VARCHAR(30) DEFAULT 'PENDING'
 );
 
 -- Optimize telemetry scanning paths
-CREATE INDEX idx_logs_device_timestamp ON aegistrack_telemetry.location_logs(device_id, tracked_at DESC);
+CREATE INDEX idx_logs_device_timestamp ON mobitraxv_telemetry.location_logs(device_id, tracked_at DESC);
 ```
 
 ---
@@ -704,7 +704,7 @@ CREATE INDEX idx_logs_device_timestamp ON aegistrack_telemetry.location_logs(dev
 Use Redis to buffer high-throughput coordinate updates, reducing relational database load.
 
 ```text
-Key Schema:   aegistrack:telemetry:device:<mobile_number>
+Key Schema:   mobitraxv:telemetry:device:<mobile_number>
 Value Type:   Hash
 TTL Policy:   86400 seconds (24 Hours)
 ```
@@ -713,9 +713,9 @@ TTL Policy:   86400 seconds (24 Hours)
 
 ```bash
 # Push simulated device coordinates
-HSET aegistrack:telemetry:device:9876543210 lat "14.3857" lng "78.9124" timestamp "1780704945"
+HSET mobitraxv:telemetry:device:9876543210 lat "14.3857" lng "78.9124" timestamp "1780704945"
 # Set data TTL expiration
-EXPIRE aegistrack:telemetry:device:9876543210 86400
+EXPIRE mobitraxv:telemetry:device:9876543210 86400
 ```
 
 ---
@@ -734,7 +734,7 @@ Topics:
 
 ## 12. Testing Framework & Verification
 
-AegisTrack verification tests are written to validate routing logic, regex accuracy, and authentication processes.
+Mobitraxv verification tests are written to validate routing logic, regex accuracy, and authentication processes.
 
 ### Automated Unit Testing
 
@@ -823,10 +823,10 @@ Below is a troubleshooting guide for common errors encountered during local depl
 #### Q2: Why is the authentication API key hardcoded within the source file?
 **A:** The key is hardcoded inside the local desktop simulation template for ease of initial deployment. For production, the key should be extracted and managed via runtime configuration systems (such as `.env` files or system properties).
 
-#### Q3: Does AegisTrack MTS store personal tracking records in local files?
+#### Q3: Does Mobitraxv MTS store personal tracking records in local files?
 **A:** No. To maintain high compliance standards, session records are buffered within JVM memory. Session history is cleared once the tracking window is terminated.
 
-#### Q4: How do I configure AegisTrack on a headless Linux VPS?
+#### Q4: How do I configure Mobitraxv on a headless Linux VPS?
 **A:** Start a virtual frame buffer using `Xvfb`. Execute commands in order:
 ```bash
 sudo apt-get install xvfb
@@ -852,7 +852,7 @@ native-image --no-fallback Godfrey
 **A:** Yes. Multiple isolation scopes can run simultaneously, each maintaining its own independent session audit buffer.
 
 #### Q9: How can I change the simulation geographic bounds?
-**A:** Modify coordinates configuration lines within [Godfrey.java](file:///e:/GitHub-Repos/AegisTrack-Mobile/Godfrey.java) to set boundaries appropriate for your region:
+**A:** Modify coordinates configuration lines within [Godfrey.java](file:///e:/GitHub-Repos/Mobitraxv/Godfrey.java) to set boundaries appropriate for your region:
 ```java
 double latitude = MIN_BOUND + (random.nextDouble() * BOUND_RANGE);
 ```
@@ -864,7 +864,7 @@ double latitude = MIN_BOUND + (random.nextDouble() * BOUND_RANGE);
 
 ## 15. Contributor & Governance Guidelines
 
-We welcome contributions to AegisTrack MTS. To ensure a smooth process, follow these guidelines:
+We welcome contributions to Mobitraxv MTS. To ensure a smooth process, follow these guidelines:
 
 ### Branching Model
 * **`main`**: Production-ready release branch. Only direct releases occur here.
@@ -888,7 +888,7 @@ Follow structured semantic patterns when committing changes:
 ## 16. Licensing & Legal Information
 
 ```text
-Copyright 2026 AegisTrack Solutions.
+Copyright 2026 Mobitraxv Solutions.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -905,4 +905,4 @@ limitations under the License.
 
 ---
 
-*Disclaimer: AegisTrack MTS is an tracking simulation utility designed for operations logging and device telemetry training. Ensure local laws and service provider guidelines are checked before using location tracking services with active cellular nodes.*
+*Disclaimer: Mobitraxv MTS is an tracking simulation utility designed for operations logging and device telemetry training. Ensure local laws and service provider guidelines are checked before using location tracking services with active cellular nodes.*
